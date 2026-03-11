@@ -67,17 +67,33 @@
             const op = document.getElementById("op");
             let count = 0;
 
-            p.addEventListener("pointerdown", () => {
+            function updateCounter() {
                 count += 1;
                 p.textContent = count;
+            }
+
+            function showOpenCat() {
                 p.style.display = "none";
                 op.style.display = "block";
-            });
+            }
 
-            window.addEventListener("pointerup", () => {
+            function showClosedCat() {
                 op.style.display = "none";
                 p.style.display = "block";
-            });
+            }
+
+            function handlePointerDown() {
+                updateCounter();
+                showOpenCat();
+            }
+
+            function handlePointerUp() {
+                showClosedCat();
+            }
+
+            p.addEventListener("pointerdown", handlePointerDown);
+
+            window.addEventListener("pointerup", handlePointerUp);
         </script>
     </body>
 </html>
